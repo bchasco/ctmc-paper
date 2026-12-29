@@ -26,7 +26,7 @@ Draft checked: `Revised general model_EWedits_BCedits.docx`, 28 December 2026.
 | 10 | Figure 5 caption; methods; Figure 4 caption | The number of simulated data sets differs: 500 in the Figure 5 caption, 200 in the methods and the Figure 4 caption. "size = number of fish" does not apply to Figure 5. | Use one number throughout (`n_sims` in `wenatchee_figures.R`, now 200). | open |
 | 11 | Code availability | Points to `experiments/wenatchee/demo_ctmc_mcj.R` in ctmcmr. | Point to this repository. | open |
 | 12 | Captions of the coverage figures, Experiment 1 (S3, S4) | They mention box and whisker plots, which these figures do not have (also Eric's comment). | Correct them. | open |
-| 14 | Case-study results, numbers from the simulations | The new runs give slightly different numbers. Predictive p-values: colony tags 0.84 (text: 0.89), adults 0.88 (0.89), colony tags under CTMC + yr 0.025 (text: < 0.005), BOJ daily 0.005 (text: < 0.005). Recovery: relative bias is above 3% for four of the 16 quantities, all below 4% (text: all but two below 3%). | Update from `tables/check_predictive_p.csv` and `tables/Figure_S14_data.csv` after the final run. | open |
+| 14 | Case-study results, numbers from the simulations | The new runs give slightly different numbers. Predictive p-values: colony tags 0.84 (text: 0.89), adults 0.88 (0.89), colony tags under CTMC + yr 0.025 (text: < 0.005), BOJ daily 0.005 (text: < 0.005). Recovery: relative bias is above 3% for four of the 16 quantities, all below 4% (text: all but two below 3%), and coverage is 88-100% (text: 92-100%). | Update from `tables/check_predictive_p.csv` and `tables/Figure_S14_data.csv` after the final run. | open |
 
 ## C. Code
 
