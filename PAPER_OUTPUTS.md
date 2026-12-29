@@ -4,8 +4,6 @@ Made 2026-12-28 from `Revised general model_EWedits_BCedits.docx`. Old scripts a
 (`experiments/wenatchee/`, `experiments/sim_paper/`).
 
 - **here**: made by this project
-- **to move**: the script has to be written here
-- **stored**: the old results are kept, so the figure can be redrawn without rerunning the simulations
 
 ## Case study: all here
 
@@ -22,17 +20,18 @@ Made 2026-12-28 from `Revised general model_EWedits_BCedits.docx`. Old scripts a
 | Figure S15 | travel time by entry period | wenatchee_figures.R | plot_travel_time.R |
 | c-hat, predictive p-values | | wenatchee_figures.R (`tables/check_*.csv`) | ppc_sim.R, ppc_sim_counts.R |
 
-## Simulation experiments
+## Simulation experiments: all here
 
-| Output | Experiment | Old script | Status |
+`simulations/figures.R` makes every figure and table from the stored results.
+
+| Output | Experiment | Script here | Old script |
 |---|---|---|---|
-| Figures S1 to S4, Table S1 | 1, recovery | exp1_recovery.R | to move; stored |
-| Figure S5 | 1b, detections at step ends | exp1b_endpoint.R | to move; stored |
-| Figures S6, S7 | 2, computing time | exp2_computation.R | to move; stored |
-| Figure S8 | 3, the covariate | exp3_covariate.R | to move |
-| Figures S9, S10 | 3, rates that vary within a step | exp3_forcing_P.R | to move; stored |
-| Figures S11, S12 | 4, arrays and a survey | exp4_survey.R | to move; stored |
-| Figure S13, Table S2 | 5, CJS as a special case | exp5_cjs.R | to move; stored |
+| Figures S1 to S4, Table S1 | 1, recovery | simulations/exp1_recovery.R | exp1_recovery.R |
+| Figure S5 | 1b, detections at step ends | simulations/exp1b_endpoint.R | exp1b_endpoint.R |
+| Figures S6, S7 | 2, computing time | simulations/exp2_computation.R | exp2_computation.R |
+| Figures S8 to S10 | 3, rates that vary within a step | simulations/exp3_forcing.R | exp3_covariate.R, exp3_forcing_P.R |
+| Figures S11, S12 | 4, arrays and a survey | simulations/exp4_survey.R | exp4_survey.R |
+| Figure S13, Table S2 | 5, CJS as a special case | simulations/exp5_cjs.R | exp5_cjs.R |
 
 Not in the paper, so not moved: exp3_forcing.R (first version of experiment 3), exp2_vector_check.R, exp4_arrays_check.R,
 coverage_by_scale.R.

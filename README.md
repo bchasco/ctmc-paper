@@ -39,6 +39,24 @@ source("wenatchee_recovery.R")  # Figure S14 (fits the model 25 times: slow)
 
 See `FIX_LIST.md` for problems to fix before submission and `PAPER_OUTPUTS.md` for every figure and table in the paper and its status.
 
-## Still to move here
+## Simulation experiments
 
-The simulation experiments: Figures S1 to S13, Tables S1 and S2.
+```r
+source("get_old_simulations.R")          # once, on the computer that has the results
+source("simulations/figures.R")          # Figures S1 to S13, Tables S1 and S2 (quick: nothing is fitted)
+source("simulations/check_simulations.R")   # reruns a few data sets and compares them with the stored results
+```
+
+| File in `simulations/` | What it does |
+|---|---|
+| `common.R` | the operating model (Eq. 10), the estimation model as a `ctmc_model()` statement, and how an experiment is run |
+| `exp1_recovery.R` | Experiment 1: does the model recover its parameters? |
+| `exp1b_endpoint.R` | Experiment 1b: detections placed at the end of a time step |
+| `exp2_computation.R` | Experiment 2: computing time |
+| `exp3_forcing.R` | Experiment 3: a covariate that changes within a time step |
+| `exp4_survey.R` | Experiment 4: arrays and a survey in one fit |
+| `exp5_cjs.R` | Experiment 5: the CTMC and a CJS on the same data |
+| `stored/` | the results used in the paper (estimates from simulated fish only) |
+
+Each experiment can be run again from its own script; the top of the file says how, and how to take a quick look first.
+A full run of any of them takes hours to days. The seeds are those of the original runs.
