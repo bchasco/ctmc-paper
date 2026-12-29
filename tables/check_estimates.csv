@@ -1,0 +1,43 @@
+"model","parameter","applies_to","term","estimate","std_error"
+"CTMC + yr","log_g","BOJ -> ESANDI","(shared value)",-4.08948948524404,0.13342164205321
+"CTMC + yr","log_eta","MCJ -> JDJ","(own value)",-1.05988331700461,0.0239946603440968
+"CTMC + yr","log_eta","JDJ -> BOJ","(own value)",-0.592856816329665,0.045556584087305
+"CTMC + yr","logit_phi","MCJ","(own value)",1.63805462450585,0.35592850854232
+"CTMC + yr","logit_phi","JDJ","(own value)",0.617281806076101,0.356802071447387
+"CTMC + yr","logit_phi","BOJ","(own value)",-4.25776993647529,0.173485496629424
+"CTMC + yr","logit_rho","MCJ -> JDJ, JDJ -> BOJ","stateMCJ -> JDJ:year2015",-2.64840164947497,0.0946119562242706
+"CTMC + yr","logit_rho","MCJ -> JDJ, JDJ -> BOJ","stateJDJ -> BOJ:year2015",-1.37843858220645,0.14573835826001
+"CTMC + yr","logit_rho","MCJ -> JDJ, JDJ -> BOJ","stateMCJ -> JDJ:year2016",-1.08521560676547,0.0857009555550147
+"CTMC + yr","logit_rho","MCJ -> JDJ, JDJ -> BOJ","stateJDJ -> BOJ:year2016",-1.44745393306622,0.148228288542878
+"CTMC + yr","logit_p","ESANDI","(shared value)",1.61679513313449,0.155019665799518
+"CTMC + yr + flow + predation","log_g","BOJ -> ESANDI","year2015",-3.62865786798711,0.136570128309014
+"CTMC + yr + flow + predation","log_g","BOJ -> ESANDI","year2016",-4.43277365872476,0.147104393008158
+"CTMC + yr + flow + predation","log_eta","MCJ -> JDJ, JDJ -> BOJ, BOJ -> ADULT","flow",0.1455887107854,0.0264216116749212
+"CTMC + yr + flow + predation","log_eta","MCJ -> JDJ, JDJ -> BOJ, BOJ -> ADULT","stateMCJ -> JDJ:river",-1.07209629946069,0.0238872146719842
+"CTMC + yr + flow + predation","log_eta","MCJ -> JDJ, JDJ -> BOJ, BOJ -> ADULT","stateJDJ -> BOJ:river",-0.520303738388603,0.0456499425242003
+"CTMC + yr + flow + predation","logit_phi","MCJ","(own value)",1.6075972297122,0.348492333375683
+"CTMC + yr + flow + predation","logit_phi","JDJ","(own value)",0.296850132772024,0.263671696688959
+"CTMC + yr + flow + predation","logit_phi","BOJ","(own value)",-4.11863790135738,0.163652586801872
+"CTMC + yr + flow + predation","logit_rho","MCJ -> JDJ, JDJ -> BOJ","stateMCJ -> JDJ:year2015",-2.9024762639079,0.105832272719767
+"CTMC + yr + flow + predation","logit_rho","MCJ -> JDJ, JDJ -> BOJ","stateJDJ -> BOJ:year2015",-0.649596585214754,0.182761563104884
+"CTMC + yr + flow + predation","logit_rho","MCJ -> JDJ, JDJ -> BOJ","stateMCJ -> JDJ:year2016",-1.34705849074946,0.0935397902205685
+"CTMC + yr + flow + predation","logit_rho","MCJ -> JDJ, JDJ -> BOJ","stateJDJ -> BOJ:year2016",-1.73318410907973,0.12887419193745
+"CTMC + yr + flow + predation","logit_rho","MCJ -> JDJ, JDJ -> BOJ","stateMCJ -> JDJ:spill",-0.655586216347733,0.120408137427506
+"CTMC + yr + flow + predation","logit_rho","MCJ -> JDJ, JDJ -> BOJ","stateJDJ -> BOJ:spill",-1.09868803914055,0.164336138918951
+"CTMC + yr + flow + predation","logit_p","ESANDI","(shared value)",1.61675360241768,0.155017833237748
+"CTMC + yr + flow + predation + seasonal","log_g","BOJ -> ESANDI","year2015",-3.83927886638274,0.143569427713144
+"CTMC + yr + flow + predation + seasonal","log_g","BOJ -> ESANDI","year2016",-4.47839557584819,0.153182200268505
+"CTMC + yr + flow + predation + seasonal","log_eta","MCJ -> JDJ, JDJ -> BOJ, BOJ -> ADULT","flow",0.290909111578372,0.0297537927151987
+"CTMC + yr + flow + predation + seasonal","log_eta","MCJ -> JDJ, JDJ -> BOJ, BOJ -> ADULT","early",0.919110589256898,0.0699274532948204
+"CTMC + yr + flow + predation + seasonal","log_eta","MCJ -> JDJ, JDJ -> BOJ, BOJ -> ADULT","stateMCJ -> JDJ:river",-0.825062983471283,0.0283355306902389
+"CTMC + yr + flow + predation + seasonal","log_eta","MCJ -> JDJ, JDJ -> BOJ, BOJ -> ADULT","stateJDJ -> BOJ:river",-0.518843943912558,0.0441307446786152
+"CTMC + yr + flow + predation + seasonal","logit_phi","MCJ","(own value)",1.61314975573531,0.349483331292076
+"CTMC + yr + flow + predation + seasonal","logit_phi","JDJ","(own value)",0.480267330535032,0.310764272810701
+"CTMC + yr + flow + predation + seasonal","logit_phi","BOJ","(own value)",-4.19958366969043,0.169220691218475
+"CTMC + yr + flow + predation + seasonal","logit_rho","MCJ -> JDJ, JDJ -> BOJ","stateMCJ -> JDJ:year2015",-2.9423964690932,0.10655582366434
+"CTMC + yr + flow + predation + seasonal","logit_rho","MCJ -> JDJ, JDJ -> BOJ","stateJDJ -> BOJ:year2015",-0.786373646448559,0.177334531127155
+"CTMC + yr + flow + predation + seasonal","logit_rho","MCJ -> JDJ, JDJ -> BOJ","stateMCJ -> JDJ:year2016",-1.39832190080195,0.0961217642856163
+"CTMC + yr + flow + predation + seasonal","logit_rho","MCJ -> JDJ, JDJ -> BOJ","stateJDJ -> BOJ:year2016",-1.80559292581841,0.139654360056468
+"CTMC + yr + flow + predation + seasonal","logit_rho","MCJ -> JDJ, JDJ -> BOJ","stateMCJ -> JDJ:spill",-0.77981708240003,0.128164865523561
+"CTMC + yr + flow + predation + seasonal","logit_rho","MCJ -> JDJ, JDJ -> BOJ","stateJDJ -> BOJ:spill",-1.0358622768875,0.148290025452231
+"CTMC + yr + flow + predation + seasonal","logit_p","ESANDI","(shared value)",1.6167183492311,0.155016286379299
