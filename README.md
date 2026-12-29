@@ -18,18 +18,19 @@ source("wenatchee_models.R")    # data -> three models -> fits, model table, CJS
 | `get_real_data.R` | copies the raw data (and the old fits) from the old ctmcmr folder |
 | `wenatchee_data.R` | raw files to one animal table and one covariate table |
 | `wenatchee_models.R` | the models in the paper, as `ctmc_model()` statements, and their fits |
-| `cjs.R` | the Cormack-Jolly-Seber benchmark (CJSyr) and its comparison with CTMCyr |
+| `paper_names.R` | the table and figure numbers of the paper, used as file names |
+| `cjs.R` | the Cormack-Jolly-Seber benchmark (CJS + yr) and its comparison with CTMC + yr |
 | `check_wenatchee.R` | compares these fits with the old, hand-written code |
 | `git_run.R` | git from the R prompt |
 
 | Name in the paper | Here | Model |
 |---|---|---|
-| CJSyr | `fit_cjs()` | ordinary CJS, detection by year, no dates |
-| CTMCyr | `Y2` | constant rates, detection by year, one predation rate in the colony season |
-| CTMCpred | `Y12` | + flow on the rate of leaving, spill on detection, predation by year |
-| CTMCpred + season | `Y12h` | + slower departure from McNary before 1 May |
+| CJS + yr | `fit_cjs()` | ordinary CJS, detection by year, no dates |
+| CTMC + yr | `Y2` | constant rates, detection by year, one predation rate in the colony season |
+| CTMC + yr + flow + predation | `Y12` | + flow on the rate of leaving, spill on detection, predation by year |
+| CTMC + yr + flow + predation + seasonal | `Y12h` | + slower departure from McNary before 1 May |
 
-`real_data/`, `old_results/` and `results/` stay on your computer. Only `tables/` and `figures/` go into git.
+`real_data/`, `old_results/` and `results/` stay on your computer. Files are named as in the paper (`tables/Table_7.csv`, `figures/Figure_7.png`); files starting with `check_` are not in the paper. Only `tables/` and `figures/` go into git.
 
 See `PAPER_OUTPUTS.md` for every figure and table in the paper and its status.
 

@@ -11,8 +11,8 @@ Made 2026-12-28 from `Revised general model_EWedits_BCedits.docx`. Old scripts a
 
 | Output | Shows | Old script | Status |
 |---|---|---|---|
-| Table 7 | K, -log L, dAIC, dQAIC, Belsley number | table_models.R | here, except the Belsley number; every number as in the paper |
-| Figure 7 | CJS + yr against CTMC + yr | plot_cjs_ctmc.R | here; **the figure in the paper is from the old ten-year data** |
+| Table 7 | K, -log L, dAIC, dQAIC, Belsley number | table_models.R | here: `tables/Table_7.csv` |
+| Figure 7 | CJS + yr against CTMC + yr | plot_cjs_ctmc.R | here: `figures/Figure_7.png`; **the figure in the paper is from the old ten-year data** |
 | Figure 1 | map | plot_map.R | to move |
 | Figure 2 | responses to flow, date and spill | demo_ctmc_mcj.R | to move |
 | Figure 3 | estimates, all four models | fig_estimates.R | to move |

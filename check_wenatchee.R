@@ -9,7 +9,7 @@ source("git_run.R")
 if (paper_git && git_pull("check_wenatchee.R")) invokeRestart("abort")
 if (exists("paper_models")) rm(paper_models)
 paper_fit <- FALSE; source("wenatchee_models.R"); rm(paper_fit)
-# The old CTMCyr let the birds eat smolts on every daily step, not only in the colony season. The paper's
+# The old CTMC + yr let the birds eat smolts on every daily step, not only in the colony season. The paper's
 # version now has the season limit, so the old statement is rebuilt here for a like-for-like check.
 d$covariates$juvenile <- as.numeric(d$covariates$date <= d$n_days)
 models$Y2 <- ctmc_model(
