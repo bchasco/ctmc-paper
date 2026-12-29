@@ -37,7 +37,7 @@ source("wenatchee_recovery.R")  # Figure S14 (fits the model 25 times: slow)
 
 `real_data/`, `old_results/` and `results/` stay on your computer. Files are named as in the paper (`tables/Table_7.csv`, `figures/Figure_7.png`); files starting with `check_` are not in the paper. Only `tables/` and `figures/` go into git.
 
-See `PAPER_OUTPUTS.md` for every figure and table in the paper and its status.
+See `FIX_LIST.md` for problems to fix before submission and `PAPER_OUTPUTS.md` for every figure and table in the paper and its status.
 
 ## Still to move here
 

@@ -22,9 +22,6 @@ Made 2026-12-28 from `Revised general model_EWedits_BCedits.docx`. Old scripts a
 | Figure S15 | travel time by entry period | wenatchee_figures.R | plot_travel_time.R |
 | c-hat, predictive p-values | | wenatchee_figures.R (`tables/check_*.csv`) | ppc_sim.R, ppc_sim_counts.R |
 
-The old simulator behind Figures 4 to 6 and c-hat lost the Bonneville detection of a fish seen at both dams on the same day.
-The new one (simulate.R) keeps both, so those results can move slightly. The old recovery check used another simulator.
-
 ## Simulation experiments
 
 | Output | Experiment | Old script | Status |
@@ -40,19 +37,4 @@ The new one (simulate.R) keeps both, so those results can move slightly. The old
 Not in the paper, so not moved: exp3_forcing.R (first version of experiment 3), exp2_vector_check.R, exp4_arrays_check.R,
 coverage_by_scale.R.
 
-## Text to fix
-
-1. **CTMC + yr.** Predation is now limited to 15 March to 1 August in all three CTMC models. The case-study methods and Table 6
-   give the limit only for the last two. On the real data this changes nothing that is reported: -log L moves by 0.0007 (12,580.3) and dQAIC stays 46.0.
-2. **Figure 7** must be replaced. It shows about ten years of detection estimates and survival of 0.84 to 0.88; Figure 3 has
-   JDJ to BOJ survival near 0.65. The caption's "constant (blue)" model is no longer in the paper.
-3. **Colony surveys.** Text and Table 5 say surveys in years 0 to 2. The models have six (years 0 to 5), with no tags found after year 2.
-4. **Experiment 3 counts.** "Of 800 replicates, 9 could not be fitted" and "25 of the remaining 2,382 fits" do not agree:
-   2,382 fits is 1,191 replicates x 2 steps, from the 1,200 that included the design since dropped. exp3p_numbers.R gives the right ones.
-5. **Figure numbers in the results.** Daily travel time is Figure 4 (text: 5), the daily peaks are Figure 5 (text: 6), and
-   experiment 1b is Figure S5 (text: S3).
-6. **Figure 5 caption** says 500 data sets; the methods say 200. "size = number of fish" does not apply to it.
-7. **Code availability** points to experiments/wenatchee/demo_ctmc_mcj.R in ctmcmr; it should point to this repository.
-8. **Experiment 4 sample size.** The paper and exp4_survey.R say 10,000; run_all.R sets 5,000. Check the stored results.
-9. **Parameter draws.** The methods say the standard errors used to simulate the predictive data sets were multiplied by the
-   square root of c-hat. The old run (`ps_chat <- 1` in run_paper_case.R) did not do that, and neither does the new script.
+Problems found along the way are in `FIX_LIST.md`.
