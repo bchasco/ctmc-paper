@@ -1,0 +1,12 @@
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+.DS_Store
+Rplots.pdf
+# raw data never goes into git
+real_data/
+# fits and other large output: rebuilt by the scripts
+results/
+# the old stored fits, only used by check_wenatchee.R
+old_results/
