@@ -1,7 +1,12 @@
 # wenatchee_models.R -- the case study in the paper, start to finish.
 #   source("wenatchee_models.R")
 # One model only:  paper_models <- "Y12h"  first (Y2, Y12, Y12h).
+# At the end it pushes its tables and figure; to run without git:  paper_git <- FALSE  first.
 if (!exists("paper_models")) paper_models <- c("Y2", "Y12", "Y12h")
+if (!exists("paper_fit")) paper_fit <- TRUE                          # FALSE: data and models only
+if (!exists("paper_git")) paper_git <- TRUE
+source("git_run.R")
+if (paper_fit && paper_git && git_pull("wenatchee_models.R")) invokeRestart("abort")
 source("setup.R")
 
 # ---- 1. Data ----------------------------------------------------------------------
@@ -25,20 +30,20 @@ river <- c("MCJ -> JDJ", "JDJ -> BOJ")
 # phi of BOJ is the chance that a smolt leaving BOJ, not eaten, returns as an adult (omega in the paper).
 models <- list()
 
-# CTMCyr: constant rates, detection by year
+# CTMCyr: constant rates, detection by year. Predation only in the colony season (15 March to 1 August), as in every model.
 models$Y2 <- ctmc_model(
   states = states,
   eta = list(block(river, ~ 0 + state),
              block("BOJ -> ADULT", 0.3)),                            # known: nothing is detected between BOJ and the outcome
   phi = block(c("MCJ", "JDJ", "BOJ"), ~ 0 + state),
-  g   = block("BOJ -> ESANDI", ~ 1 + offset(log(juvenile))),         # predation, one rate
+  g   = block("BOJ -> ESANDI", ~ 1 + offset(log(colony_season))),    # predation, one rate
   rho = block(river, ~ 0 + state:year),
   p   = list(block("ESANDI", ~ 1),
              block("ADULT",  1)),
   C   = "ESANDI -> ESANDI_C",
   pi  = "known"
 )
-# CTMCpred: + flow on the rate of leaving, spill on detection, predation by year and only in the colony season.
+# CTMCpred: + flow on the rate of leaving, spill on detection, predation by year.
 # Flow is assumed to act on the known rate below BOJ too: 0.3 exp(b flow), with the same b.
 models$Y12 <- ctmc_model(
   states = states,
@@ -66,7 +71,7 @@ models$Y12h <- ctmc_model(
 
 # ---- 4. Fit ------------------------------------------------------------------------------
 fit_paper <- function(model, ...) fit_model(model, d$animals, d$covariates, group = "year", step_length = d$step_length, outages = d$outages, ...)
-if (!exists("paper_fit")) paper_fit <- TRUE                          # FALSE: data and models only
+chat <- 7.118256       # overdispersion, from data sets simulated from Y12h (old run_paper_case.R; to be redone here)
 if (paper_fit) {
   dir.create("results", showWarnings = FALSE); dir.create("tables", showWarnings = FALSE)
   fits <- list(); optimizer <- list()
@@ -83,6 +88,21 @@ if (paper_fit) {
   }
   utils::write.csv(do.call(rbind, optimizer), "tables/wenatchee_optimizer.csv", row.names = FALSE)
   utils::write.csv(do.call(rbind, lapply(names(fits), function(m) cbind(model = m, coef(fits[[m]])))), "tables/wenatchee_estimates.csv", row.names = FALSE)
-  if (length(fits) > 1) { cat("\n"); tab <- compare_models(fits); print(tab, digits = 7)
+  if (length(fits) > 1) {
+    tab <- compare_models(fits)[c("model", "n_par", "nll", "converged", "max_abs_gradient", "aic", "delta_aic")]
+    tab$chat <- chat; tab$qaic <- 2 * tab$nll / chat + 2 * tab$n_par; tab$delta_qaic <- tab$qaic - min(tab$qaic)
+    cat("\n"); print(tab, digits = 7, row.names = FALSE)
     utils::write.csv(tab, "tables/wenatchee_models.csv", row.names = FALSE) }
+
+  # ---- 5. CJSyr against CTMCyr: same fish, same estimates? ----------------------------------
+  if (!is.null(fits$Y2)) {
+    source("cjs.R"); cat("\n==== CJSyr\n")
+    cjs <- fit_cjs(d); both <- compare_cjs(cjs, fits$Y2)
+    print(both, digits = 4, row.names = FALSE)
+    cat(sprintf("Largest difference between CJSyr and CTMCyr: %.5f\n", max(abs(both$difference))))
+    utils::write.csv(both, "tables/wenatchee_cjs.csv", row.names = FALSE)
+    if (requireNamespace("ggplot2", quietly = TRUE)) { dir.create("figures", showWarnings = FALSE)
+      ggplot2::ggsave("figures/cjs_vs_ctmc.png", plot_cjs(both), width = 5, height = 5.3, dpi = 300) }
+  }
+  if (paper_git) git_push(c("tables", "figures"), "Wenatchee: fits, tables and CJS comparison")
 }

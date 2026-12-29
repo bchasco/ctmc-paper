@@ -9,6 +9,17 @@ source("git_run.R")
 if (paper_git && git_pull("check_wenatchee.R")) invokeRestart("abort")
 if (exists("paper_models")) rm(paper_models)
 paper_fit <- FALSE; source("wenatchee_models.R"); rm(paper_fit)
+# The old CTMCyr let the birds eat smolts on every daily step, not only in the colony season. The paper's
+# version now has the season limit, so the old statement is rebuilt here for a like-for-like check.
+d$covariates$juvenile <- as.numeric(d$covariates$date <= d$n_days)
+models$Y2 <- ctmc_model(
+  states = states,
+  eta = list(block(river, ~ 0 + state), block("BOJ -> ADULT", 0.3)),
+  phi = block(c("MCJ", "JDJ", "BOJ"), ~ 0 + state),
+  g   = block("BOJ -> ESANDI", ~ 1 + offset(log(juvenile))),
+  rho = block(river, ~ 0 + state:year),
+  p   = list(block("ESANDI", ~ 1), block("ADULT", 1)),
+  C   = "ESANDI -> ESANDI_C", pi = "known")
 
 # the old estimates, in the order of the new coefficients
 old_as_new <- function(old, compiled) {

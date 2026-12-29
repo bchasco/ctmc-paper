@@ -96,7 +96,6 @@ wenatchee_data <- function(years = 2015:2016, folder = "real_data", n_surveys = 
 #   flow, spill    daily outflow (log) and percent spill, in SDs from the April-June mean of 2014-2023
 #   early          days before 1 May / 10, negative, on MCJ -> JDJ only; zero from 1 May
 #   colony_season  1 from 15 March to 1 August, when the terns are eating smolts
-#   juvenile       1 on the daily steps, 0 on the fall survey steps
 #   river, rate    see model Y12: the two river reaches have an estimated rate (river 1, rate 1);
 #                  below BOJ the rate is known, 0.3 per day at average flow (river 0, rate 0.3)
 wenatchee_covariates <- function(years, dart_file, n_days, n_surveys) {
@@ -120,7 +119,7 @@ wenatchee_covariates <- function(years, dart_file, n_days, n_surveys) {
     d <- as.Date(paste0(y, "-03-01")) + day - 1; k <- moves[m, ]
     data.frame(year = y, date = seq_along(day), state = k$state, flow = flow[[k$dam]](d), spill = spill[[k$dam]](d),
                early = if (m == 1) pmin(day - may1, 0) / 10 * daily else 0,
-               colony_season = daily * (md >= "03-15" & md <= "08-01"), juvenile = daily, river = k$river, rate = k$rate)
+               colony_season = daily * (md >= "03-15" & md <= "08-01"), river = k$river, rate = k$rate)
   }))))
 }
 
