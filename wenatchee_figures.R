@@ -5,6 +5,7 @@
 # simulations are kept in results/, so making the figures again is quick. A quick look:  n_sims <- 10  first.
 # Figure 1 is map.R; Figure S14 is wenatchee_recovery.R.
 if (!exists("n_sims")) n_sims <- 200
+if (!exists("scale_draws")) scale_draws <- TRUE       # SEs of the parameter draws x sqrt(c-hat), as in the methods; FALSE: not
 if (!exists("paper_git")) paper_git <- TRUE
 source("git_run.R")
 if (paper_git && git_pull("wenatchee_figures.R")) invokeRestart("abort")
@@ -85,9 +86,9 @@ save_figure("responses", ggplot(responses, aes(x, estimate, colour = model, fill
   scale_colour_manual(values = model_colours, name = NULL) + scale_fill_manual(values = model_colours, name = NULL) + guides(colour = guide_legend(ncol = 1)) +
   labs(x = NULL, y = sprintf("Predicted value (95%% CI, SE \u00d7 \u221a%.2f)", chat)) + paper_theme() + legend_inside(0.75, 0.17), 11, 10.5)
 
-# ==== Simulated data sets for the predictive checks: a new parameter draw for each ===============================================
+# ==== Simulated data sets for the predictive checks: a new parameter draw for each (SEs x sqrt(c-hat)) ===============================================
 sims <- lapply(stats::setNames(names(fits), names(fits)), function(m) { cat("\n==== Simulating", n_sims, "data sets from", model_names[[m]], "\n")
-  simulate_many(fits[[m]], real, n_sims, draw = TRUE, file = sprintf("results/sims_%s_%d.rds", m, n_sims)) })
+  simulate_many(fits[[m]], real, n_sims, draw = TRUE, chat = if (scale_draws) chat else 1, file = sprintf("results/sims_%s_%d.rds", m, n_sims)) })
 pvalues <- do.call(rbind, lapply(names(sims), function(m) cbind(model = model_names[[m]], check_streams(real_sum, sims[[m]])[c("data", "p")])))
 cat("\nPredictive p-values (share of simulated data sets that fit as badly as the real one, or worse):\n"); print(stats::reshape(pvalues, idvar = "data", timevar = "model", direction = "wide"), digits = 3, row.names = FALSE)
 if (n_sims == 200) { utils::write.csv(over, "tables/check_overdispersion.csv", row.names = FALSE); utils::write.csv(pvalues, "tables/check_predictive_p.csv", row.names = FALSE) }
