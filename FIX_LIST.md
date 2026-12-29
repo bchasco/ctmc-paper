@@ -9,7 +9,7 @@ Draft checked: `Revised general model_EWedits_BCedits.docx`, 28 December 2026.
 
 | # | Where | Problem | Fix | Status |
 |---|---|---|---|---|
-| 1 | Figure 7 | The figure is from the old ten-year data, not 2015 and 2016. The caption also describes a "constant (blue)" model that is no longer in the paper. | Use `figures/Figure_7.png`; rewrite the caption. | code done |
+| 1 | Figure 7 | The figure is from the old ten-year data, not 2015 and 2016. The caption also describes a "constant (blue)" model that is no longer in the paper. | Use `figures/Figure_7.png` (intervals: SE x sqrt(c-hat), as in Figure 3); rewrite the caption and say so there. | code done |
 | 2 | Figures 4 to 6, c-hat, predictive p-values, "113 of 116" days | The old simulator dropped the Bonneville detection of a fish seen at both dams on the same day. | Replace the figures and numbers with those from `wenatchee_figures.R`. If c-hat changes, so do dQAIC in Table 7 and every interval that uses it (Figures 2 and 3, SEs in the results). | code done; first real-data run gives c-hat 6.86 (paper 7.12), final run after item 3 |
 | 3 | Methods, predictive checks | The text says the SEs used to draw parameters were multiplied by the square root of c-hat. The new script now does this. The saved `run_paper_case.R` does not (`ps_chat <- 1`), but the paper's figures may come from another run (500 data sets). `readRDS("results/wenatchee/ppc_sim_Y12h.rds")$chat` in ctmcmr says which: 1 = not scaled, about 7.1 = scaled. | Text stays. Replace Figures 4 to 6 and the p-values with the new ones. | code done; check the old file |
 | 4 | Experiment 3, results | "Of 800 replicates, 9 could not be fitted" does not agree with "25 of the remaining 2,382 fits". 2,382 is 1,191 replicates x 2 steps, out of 1,200, which includes the design that was dropped. | Recount for the two designs in the paper (`exp3p_numbers.R`). Check the other numbers in the paragraph too. | open |
@@ -32,5 +32,18 @@ Draft checked: `Revised general model_EWedits_BCedits.docx`, 28 December 2026.
 | # | Where | Problem | Fix | Status |
 |---|---|---|---|---|
 | 13 | `wenatchee_models.R` | c-hat (7.118256) is typed in from the old run. | Update it once item 2 is settled, then rerun Table 7 and the figures. | open |
+
+## How c-hat is used in each figure
+
+Rule: every interval that comes from the standard errors of a fit to the real data uses SE x sqrt(c-hat).
+
+| Figure | Interval | c-hat |
+|---|---|---|
+| 2, 3, 7 | 95% interval of the estimates | SE x sqrt(c-hat) |
+| 4, 5, 6 | range of simulated data sets | parameters drawn with SE x sqrt(c-hat); the fish themselves are simulated as independent |
+| S14 | none; estimates from simulated data | not used: simulated fish are independent, so c-hat is 1 for them |
+| S15 | chance spread of the counts at the estimates (Poisson) | not used: no standard errors in it |
+
+c-hat itself is estimated from data sets simulated at the estimates, with no parameter draws.
 
 Notation, citations and earlier proofreading points are in the project doc `claude/paper_review_checklist.md`.
