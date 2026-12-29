@@ -27,6 +27,7 @@ Draft checked: `Revised general model_EWedits_BCedits.docx`, 28 December 2026.
 | 11 | Code availability | Points to `experiments/wenatchee/demo_ctmc_mcj.R` in ctmcmr. | Point to this repository. | open |
 | 12 | Captions of the coverage figures, Experiment 1 (S3, S4) | They mention box and whisker plots, which these figures do not have (also Eric's comment). | Correct them. | open |
 | 14 | Case-study results, numbers from the simulations | The new runs give slightly different numbers. Predictive p-values: colony tags 0.84 (text: 0.89), adults 0.88 (0.89), colony tags under CTMC + yr 0.025 (text: < 0.005), BOJ daily 0.005 (text: < 0.005). Recovery: relative bias is above 3% for four of the 16 quantities, all below 4% (text: all but two below 3%), and coverage is 88-100% (text: 92-100%). | Update from `tables/check_predictive_p.csv` and `tables/Figure_S14_data.csv` after the final run. | open |
+| 15 | Table 4, replicates | Experiments 4 and 5 are the wrong way round (4: 25, 5: 100). For 25 states, Experiment 2 has 3 data sets, not 10. Experiment 3 does not list the fast share of the covariate, so its 16 cells cannot be counted from the table. | Experiment 4: 100. Experiment 5: 25. Experiment 2: 10 (4 states), 3 (25 states). Experiment 3: add "fast share 10%; 50%", and keep 50 per cell (16 cells x 50 = 800 data sets, x 2 steps = 1,600 fits). | open |
 
 ## C. Code
 
