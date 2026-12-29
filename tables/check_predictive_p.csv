@@ -1,0 +1,13 @@
+"model","data","p"
+"CTMC + yr","JDJ, daily",0
+"CTMC + yr","BOJ, daily",0
+"CTMC + yr","colony tags",0
+"CTMC + yr","adults",0.82
+"CTMC + yr + flow + predation","JDJ, daily",0
+"CTMC + yr + flow + predation","BOJ, daily",0
+"CTMC + yr + flow + predation","colony tags",0.86
+"CTMC + yr + flow + predation","adults",0.935
+"CTMC + yr + flow + predation + seasonal","JDJ, daily",0
+"CTMC + yr + flow + predation + seasonal","BOJ, daily",0
+"CTMC + yr + flow + predation + seasonal","colony tags",0.895
+"CTMC + yr + flow + predation + seasonal","adults",0.895
