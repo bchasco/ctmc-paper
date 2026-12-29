@@ -54,7 +54,9 @@ if (n_recovery >= 25) utils::write.csv(S, file.path("tables", paste0(paper_names
 R$quantity <- factor(R$quantity, rev(T0$quantity))
 g <- ggplot(R, aes(z, quantity)) + geom_vline(xintercept = c(-1.96, 1.96), linetype = 2, colour = "red") + geom_boxplot(outlier.shape = NA, colour = "black", fill = "grey85", orientation = "y") +
   geom_point(position = position_jitter(width = 0, height = 0.15, seed = 1), shape = 16, size = 0.7, colour = "grey55", alpha = 0.6) + geom_vline(xintercept = 0, colour = "red", linewidth = 0.9) +
-  facet_grid(rows = vars(group), scales = "free_y", space = "free_y") + labs(y = NULL, x = "(estimate \u2212 truth) / SE") + paper_theme()
+  facet_grid(rows = vars(group), scales = "free_y", space = "free_y") + coord_cartesian(xlim = c(-1, 1) * min(5, max(2.5, abs(R$z)))) +
+  labs(y = NULL, x = "(estimate \u2212 truth) / SE") + paper_theme()
+if (any(abs(R$z) > 5)) { cat("Outside the figure (more than 5 SE from the truth, usually a probability estimated at 0 or 1):\n"); print(R[abs(R$z) > 5, c("data_set", "quantity", "estimate", "se")], row.names = FALSE) }
 out <- if (n_recovery >= 25) paper_figure("recovery") else "results/quick_Figure_S14.png"
 ggsave(out, g, width = 10, height = 8, dpi = 300); cat("Written:", out, "\n")
 if (paper_git && n_recovery >= 25) git_push(c("tables", "figures"), "Wenatchee: recovery check, Figure S14")
