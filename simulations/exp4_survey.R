@@ -22,6 +22,6 @@ exp4_one <- function(x, r) {
     estimate_rows(fit_model(model_survey, a, start_date = origin, step_length = s, start = start, silent = TRUE), t))))
 }
 if (exp_run_4) {
-  if (!exists("exp4_reps")) exp4_reps <- 25
+  if (!exists("exp4_reps")) exp4_reps <- 100
   exp4 <- run_experiment("exp4", exp4_design, exp4_reps, exp4_one); save_run("exp4", exp4)
 }
