@@ -7,23 +7,23 @@ Made 2026-12-28 from `Revised general model_EWedits_BCedits.docx`. Old scripts a
 - **to move**: the script has to be written here
 - **stored**: the old results are kept, so the figure can be redrawn without rerunning the simulations
 
-## Case study
+## Case study: all here
 
-| Output | Shows | Old script | Status |
+| Output | Shows | Script here | Old script |
 |---|---|---|---|
-| Table 7 | K, -log L, dAIC, dQAIC, Belsley number | table_models.R | here: `tables/Table_7.csv` |
-| Figure 7 | CJS + yr against CTMC + yr | plot_cjs_ctmc.R | here: `figures/Figure_7.png`; **the figure in the paper is from the old ten-year data** |
-| Figure 1 | map | plot_map.R | to move |
-| Figure 2 | responses to flow, date and spill | demo_ctmc_mcj.R | to move |
-| Figure 3 | estimates, all four models | fig_estimates.R | to move |
-| Overdispersion (7.12) and p-values | 200 simulated data sets per model | ppc_sim.R, ppc_sim_counts.R | to move |
-| Figure 4 | travel time by day | ppc_sim_plot.R | to move |
-| Figure 5 | daily counts | ppc_sim_counts.R | to move |
-| Figure 6 | colony tags and adults | ppc_sim_counts.R | to move |
-| Figure S14 | recovery, 25 data sets | sim_from_fit.R | to move |
-| Figure S15 | travel time by entry period | plot_travel_time.R | to move |
+| Table 7, Figure 7 | model comparison; CJS + yr against CTMC + yr | wenatchee_models.R | table_models.R, plot_cjs_ctmc.R |
+| Figure 1 | map | map.R | plot_map.R |
+| Figure 2 | responses to flow, date and spill | wenatchee_figures.R | demo_ctmc_mcj.R |
+| Figure 3 | estimates, all four models | wenatchee_figures.R | fig_estimates.R |
+| Figure 4 | travel time by day | wenatchee_figures.R | ppc_sim_plot.R |
+| Figure 5 | daily counts | wenatchee_figures.R | ppc_sim_counts.R |
+| Figure 6 | colony tags and adults | wenatchee_figures.R | ppc_sim_counts.R |
+| Figure S14 | recovery, 25 data sets | wenatchee_recovery.R | sim_from_fit.R |
+| Figure S15 | travel time by entry period | wenatchee_figures.R | plot_travel_time.R |
+| c-hat, predictive p-values | | wenatchee_figures.R (`tables/check_*.csv`) | ppc_sim.R, ppc_sim_counts.R |
 
-Figures 4 to 6, S14, the overdispersion factor and the p-values all need one thing: a function that simulates the fish from a fit.
+The old simulator behind Figures 4 to 6 and c-hat lost the Bonneville detection of a fish seen at both dams on the same day.
+The new one (simulate.R) keeps both, so those results can move slightly. The old recovery check used another simulator.
 
 ## Simulation experiments
 
@@ -54,3 +54,5 @@ coverage_by_scale.R.
 6. **Figure 5 caption** says 500 data sets; the methods say 200. "size = number of fish" does not apply to it.
 7. **Code availability** points to experiments/wenatchee/demo_ctmc_mcj.R in ctmcmr; it should point to this repository.
 8. **Experiment 4 sample size.** The paper and exp4_survey.R say 10,000; run_all.R sets 5,000. Check the stored results.
+9. **Parameter draws.** The methods say the standard errors used to simulate the predictive data sets were multiplied by the
+   square root of c-hat. The old run (`ps_chat <- 1` in run_paper_case.R) did not do that, and neither does the new script.

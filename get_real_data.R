@@ -1,5 +1,5 @@
 # get_real_data.R -- run once, on the computer that has the data. Copies what the Wenatchee
-# scripts need out of the old ctmcmr folder into this project. Nothing copied here goes into git.
+# scripts need out of the old ctmcmr folder into this project. Only the river lines (gis/, public data) go into git.
 #   source("get_real_data.R")
 # If ctmcmr is not next to this folder:  old_project <- "C:/PROJECTS/ctmcmr"  first.
 if (!exists("old_project")) old_project <- "../ctmcmr"
@@ -24,3 +24,6 @@ for (m in c("Y2", "Y12", "Y12h")) {
   copy_one(f[order(file.mtime(f), decreasing = TRUE)][seq_len(min(1, length(f)))], paste0("old_results/", m, ".rds"))
 }
 copy_one(file.path(old_project, "results/wenatchee/table_models.csv"), "old_results/table_models.csv", needed = FALSE)
+# 4. river lines for the map (USGS, public)
+for (f in c("entiat_to_ocean_dm.gpkg", "columbia_vantage_um.gpkg", "snake_clarkston_dm.gpkg", "entiat_upper_um.gpkg", "entiat_dm45.gpkg"))
+  copy_one(file.path(old_project, "case_studies/wenatchee/real_data/gis", f), file.path("gis", f), needed = !grepl("^entiat_(upper|dm45)", f))

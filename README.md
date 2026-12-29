@@ -9,7 +9,10 @@ Open `ctmc-paper.Rproj` in RStudio, then:
 
 ```r
 source("get_real_data.R")       # once, on the computer that has the data
-source("wenatchee_models.R")    # data -> three models -> fits, model table, CJS comparison
+source("wenatchee_models.R")    # data -> three models -> fits, Table 7, Figure 7
+source("wenatchee_figures.R")   # Figures 2 to 6 and S15
+source("map.R")                 # Figure 1
+source("wenatchee_recovery.R")  # Figure S14 (fits the model 25 times: slow)
 ```
 
 | File | What it does |
@@ -20,6 +23,8 @@ source("wenatchee_models.R")    # data -> three models -> fits, model table, CJS
 | `wenatchee_models.R` | the models in the paper, as `ctmc_model()` statements, and their fits |
 | `paper_names.R` | the table and figure numbers of the paper, used as file names |
 | `cjs.R` | the Cormack-Jolly-Seber benchmark (CJS + yr) and its comparison with CTMC + yr |
+| `simulate.R` | simulates fish from a fitted model; used for Figures 4 to 6, c-hat and S14 |
+| `wenatchee_figures.R`, `map.R`, `wenatchee_recovery.R` | the other case-study figures |
 | `check_wenatchee.R` | compares these fits with the old, hand-written code |
 | `git_run.R` | git from the R prompt |
 
@@ -36,4 +41,4 @@ See `PAPER_OUTPUTS.md` for every figure and table in the paper and its status.
 
 ## Still to move here
 
-The predictive checks and c-hat, the recovery check, the simulation experiments, and the figures and tables.
+The simulation experiments: Figures S1 to S13, Tables S1 and S2.

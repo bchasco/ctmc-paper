@@ -87,7 +87,8 @@ wenatchee_data <- function(years = 2015:2016, folder = "real_data", n_surveys = 
     r <- rle(!mon %in% running[[s]]); end <- cumsum(r$lengths)
     data.frame(state = s, start = (end - r$lengths + 1L)[r$values], end = end[r$values]) }))
 
-  list(animals = animals, covariates = wenatchee_covariates(years, raw("dart/dart_daily.csv"), n_days, n_surveys), outages = outages,
+  cov <- wenatchee_covariates(years, raw("dart/dart_daily.csv"), n_days, n_surveys)
+  list(animals = animals, covariates = cov, outages = outages,
        step_length = c(rep(1, n_days), rep(30, n_surveys)), fish = nrow(release), n_days = n_days,
        removed = c(minijack = length(minijack), colony_and_adult = length(both), excluded = length(excluded)))
 }
@@ -109,18 +110,24 @@ wenatchee_covariates <- function(years, dart_file, n_days, n_surveys) {
   lg <- function(v) log(pmax(v, 1))
   flow  <- list(JDA = standard("JDA", "outflow", lg), BON = standard("BON", "outflow", lg))
   spill <- list(JDA = standard("JDA", "spill_pct"),   BON = standard("BON", "spill_pct"))
+  scale_of <- function(dam, column, f = identity) { z <- dart[dart$dam == dam, ]; v <- f(z[[column]])
+    s <- v[format(z$date, "%m") %in% c("04", "05", "06") & is.finite(v)]; c(mean = mean(s), sd = stats::sd(s)) }
   day <- c(seq_len(n_days), rep(n_days, n_surveys))                               # survey steps keep 31 August's values
   daily <- rep(c(1, 0), c(n_days, n_surveys))
   md <- format(as.Date("2015-03-01") + day - 1, "%m-%d")
   may1 <- as.integer(as.Date("2015-05-01") - as.Date("2015-03-01")) + 1L
   moves <- data.frame(state = c("MCJ -> JDJ", "JDJ -> BOJ", "BOJ -> ESANDI", "BOJ -> ADULT"),
                       dam = c("JDA", "BON", "BON", "BON"), river = c(1, 1, 0, 0), rate = c(1, 1, 1, 0.3))
-  do.call(rbind, lapply(years, function(y) do.call(rbind, lapply(seq_len(nrow(moves)), function(m) {
+  out <- do.call(rbind, lapply(years, function(y) do.call(rbind, lapply(seq_len(nrow(moves)), function(m) {
     d <- as.Date(paste0(y, "-03-01")) + day - 1; k <- moves[m, ]
     data.frame(year = y, date = seq_along(day), state = k$state, flow = flow[[k$dam]](d), spill = spill[[k$dam]](d),
                early = if (m == 1) pmin(day - may1, 0) / 10 * daily else 0,
                colony_season = daily * (md >= "03-15" & md <= "08-01"), river = k$river, rate = k$rate)
   }))))
+  # to turn standardized values back into kcfs and percent (Figure 2)
+  attr(out, "scale") <- list(flow_JDA = scale_of("JDA", "outflow", lg), flow_BON = scale_of("BON", "outflow", lg),
+                             spill_JDA = scale_of("JDA", "spill_pct"), spill_BON = scale_of("BON", "spill_pct"))
+  out
 }
 
 # A PTAGIS export: finds the header line (there can be text above it) and drops rows without a tag code
