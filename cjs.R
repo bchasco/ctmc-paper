@@ -45,13 +45,18 @@ compare_cjs <- function(cjs, fit) {
   m <- merge(cjs$estimates, ctmc_as_cjs(fit), by = "quantity", suffixes = c("_CJS", "_CTMC"), sort = FALSE)
   m$difference <- m$estimate_CTMC - m$estimate_CJS; m
 }
-plot_cjs <- function(m) {
+# 95% intervals: SE x sqrt(c-hat) on the logit scale, then back to a probability (as in Figure 3)
+plot_cjs <- function(m, chat = 1) {
   m$type <- ifelse(grepl("^survival", m$quantity), "Survival per reach (\u03c6)", "Detection at JDJ and BOJ (\u03c1)")
+  limit <- function(p, se, side) stats::plogis(stats::qlogis(p) + side * 1.96 * sqrt(chat) * se / (p * (1 - p)))
+  for (k in c("CJS", "CTMC")) { p <- m[[paste0("estimate_", k)]]; se <- m[[paste0("se_", k)]]
+    m[[paste0("lower_", k)]] <- limit(p, se, -1); m[[paste0("upper_", k)]] <- limit(p, se, 1) }
+  about <- sprintf("(95%% CI, SE \u00d7 \u221a%.2f)", chat)
   ggplot2::ggplot(m, ggplot2::aes(estimate_CJS, estimate_CTMC, shape = type)) +
     ggplot2::geom_abline(slope = 1, intercept = 0, colour = "grey50", linewidth = 0.4) +
-    ggplot2::geom_segment(ggplot2::aes(x = estimate_CJS - 1.96 * se_CJS, xend = estimate_CJS + 1.96 * se_CJS, yend = estimate_CTMC), colour = "grey40") +
-    ggplot2::geom_segment(ggplot2::aes(y = estimate_CTMC - 1.96 * se_CTMC, yend = estimate_CTMC + 1.96 * se_CTMC, xend = estimate_CJS), colour = "grey40") +
+    ggplot2::geom_segment(ggplot2::aes(x = lower_CJS, xend = upper_CJS, yend = estimate_CTMC), colour = "grey40") +
+    ggplot2::geom_segment(ggplot2::aes(y = lower_CTMC, yend = upper_CTMC, xend = estimate_CJS), colour = "grey40") +
     ggplot2::geom_point(size = 2.4, colour = "#1f78b4") + ggplot2::scale_shape_manual(values = c(16, 17), name = NULL) +
-    ggplot2::coord_equal(xlim = c(0, 1), ylim = c(0, 1)) + ggplot2::labs(x = "CJS + yr estimate (95% CI)", y = "CTMC + yr estimate (95% CI)") +
+    ggplot2::coord_equal(xlim = c(0, 1), ylim = c(0, 1)) + ggplot2::labs(x = paste("CJS + yr estimate", about), y = paste("CTMC + yr estimate", about)) +
     ggplot2::theme_bw(base_size = 11) + ggplot2::theme(panel.grid = ggplot2::element_blank(), legend.position = "bottom")
 }

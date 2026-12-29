@@ -77,14 +77,16 @@ summarise_fish <- function(f, n_days = 184, n_surveys = 6) {
 }
 
 # Many data sets. draw = TRUE: each from its own parameter draw. Kept in results/, and used again if the fit is the same.
-simulate_many <- function(fit, real, n = 200, draw = TRUE, seed = 20261221, file = NULL) {
+# chat: the covariance of the draws is multiplied by it, so their standard errors by its square root.
+simulate_many <- function(fit, real, n = 200, draw = TRUE, chat = 1, seed = 20261221, file = NULL) {
   if (!is.null(file) && file.exists(file)) { x <- readRDS(file)
-    if (isTRUE(all.equal(x$par, fit$opt$par, tolerance = 1e-6)) && identical(x[c("n", "draw", "seed")], list(n = n, draw = draw, seed = seed))) { cat("  saved simulations used:", file, "\n"); return(x) } }
+    if (is.null(x$chat)) x$chat <- 1
+    if (isTRUE(all.equal(x$par, fit$opt$par, tolerance = 1e-6)) && isTRUE(all.equal(x$chat, chat)) && identical(x[c("n", "draw", "seed")], list(n = n, draw = draw, seed = seed))) { cat("  saved simulations used:", file, "\n"); return(x) } }
   set.seed(seed); sims <- vector("list", n); t0 <- Sys.time()
   for (b in seq_len(n)) {
-    sims[[b]] <- summarise_fish(simulate_fish(fit, if (draw) draw_parameters(fit) else fit_parameters_of(fit), real))
+    sims[[b]] <- summarise_fish(simulate_fish(fit, if (draw) draw_parameters(fit, chat) else fit_parameters_of(fit), real))
     if (b %% 20 == 0) cat(sprintf("  %d of %d (%.1f min)\n", b, n, as.numeric(difftime(Sys.time(), t0, units = "mins")))) }
-  x <- list(sims = sims, par = fit$opt$par, n = n, draw = draw, seed = seed); if (!is.null(file)) saveRDS(x, file)
+  x <- list(sims = sims, par = fit$opt$par, n = n, draw = draw, chat = chat, seed = seed); if (!is.null(file)) saveRDS(x, file)
   x
 }
 

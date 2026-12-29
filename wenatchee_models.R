@@ -122,7 +122,7 @@ if (paper_fit) {
     cat("\n==== ", paper_names[["cjs"]], "\n", sep = ""); print(both, digits = 4, row.names = FALSE)
     cat(sprintf("Largest difference: %.4f\n", max(abs(both$difference))))
     utils::write.csv(both, file.path("tables", paste0(paper_names[["cjs"]], "_data.csv")), row.names = FALSE)
-    if (requireNamespace("ggplot2", quietly = TRUE)) ggplot2::ggsave(paper_figure("cjs"), plot_cjs(both), width = 5, height = 5.3, dpi = 300)
+    if (requireNamespace("ggplot2", quietly = TRUE)) ggplot2::ggsave(paper_figure("cjs"), plot_cjs(both, chat), width = 5, height = 5.3, dpi = 300)
   }
   if (paper_git) git_push(c("tables", "figures"), "Wenatchee: tables and figures")
 }
