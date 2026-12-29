@@ -11,11 +11,11 @@ Made 2026-12-28 from `Revised general model_EWedits_BCedits.docx`. Old scripts a
 
 | Output | Shows | Old script | Status |
 |---|---|---|---|
-| Table 7 | K, -log L, dAIC, dQAIC, Belsley number | table_models.R | here, except the Belsley number; CTMC + yr row changes |
+| Table 7 | K, -log L, dAIC, dQAIC, Belsley number | table_models.R | here, except the Belsley number; every number as in the paper |
 | Figure 7 | CJS + yr against CTMC + yr | plot_cjs_ctmc.R | here; **the figure in the paper is from the old ten-year data** |
 | Figure 1 | map | plot_map.R | to move |
 | Figure 2 | responses to flow, date and spill | demo_ctmc_mcj.R | to move |
-| Figure 3 | estimates, all four models | fig_estimates.R | to move; CTMC + yr changes |
+| Figure 3 | estimates, all four models | fig_estimates.R | to move |
 | Overdispersion (7.12) and p-values | 200 simulated data sets per model | ppc_sim.R, ppc_sim_counts.R | to move |
 | Figure 4 | travel time by day | ppc_sim_plot.R | to move |
 | Figure 5 | daily counts | ppc_sim_counts.R | to move |
@@ -43,7 +43,7 @@ coverage_by_scale.R.
 ## Text to fix
 
 1. **CTMC + yr.** Predation is now limited to 15 March to 1 August in all three CTMC models. The case-study methods and Table 6
-   give the limit only for the last two. Table 7, Figure 3 and the CTMC + yr p-values change with it.
+   give the limit only for the last two. On the real data this changes nothing that is reported: -log L moves by 0.0007 (12,580.3) and dQAIC stays 46.0.
 2. **Figure 7** must be replaced. It shows about ten years of detection estimates and survival of 0.84 to 0.88; Figure 3 has
    JDJ to BOJ survival near 0.65. The caption's "constant (blue)" model is no longer in the paper.
 3. **Colony surveys.** Text and Table 5 say surveys in years 0 to 2. The models have six (years 0 to 5), with no tags found after year 2.
