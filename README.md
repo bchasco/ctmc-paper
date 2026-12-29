@@ -31,6 +31,8 @@ source("wenatchee_models.R")    # data -> three models -> fits, model table, CJS
 
 `real_data/`, `old_results/` and `results/` stay on your computer. Only `tables/` and `figures/` go into git.
 
+See `PAPER_OUTPUTS.md` for every figure and table in the paper and its status.
+
 ## Still to move here
 
 The predictive checks and c-hat, the recovery check, the simulation experiments, and the figures and tables.
